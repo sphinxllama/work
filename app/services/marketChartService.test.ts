@@ -47,6 +47,10 @@ afterEach(() => {
 function screenshot(name: string, content: Buffer | string = name) {
   const file = path.join(screenshotDir, `${name}.png`);
   fs.writeFileSync(file, Buffer.concat([PNG, Buffer.from(content)]));
+  // Linux can stamp a new file a few ms behind Date.now(), which would make it
+  // look older than the capture. Real screenshots arrive seconds later.
+  const savedAt = new Date(Date.now() + 1000);
+  fs.utimesSync(file, savedAt, savedAt);
   return file;
 }
 
