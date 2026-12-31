@@ -681,6 +681,8 @@ const AGENTS: AgentEntry[] = [
         env: [["ANTHROPIC_BASE_URL", "{baseUrl}"]],
         bin: "opencode",
         customTemplateFor: ["anthropic"],
+        // OpenCode refuses a model that https://models.dev/api.json drops or marks
+        // deprecated, with only "Unexpected server error". Pick a newer one then.
         setup: [
           {
             path: "~/.config/opencode/opencode.json",
@@ -688,8 +690,8 @@ const AGENTS: AgentEntry[] = [
             body: [
               "{",
               '  "$schema": "https://opencode.ai/config.json",',
-              '  "model": "anthropic/claude-sonnet-4-5",',
-              '  "small_model": "anthropic/claude-sonnet-4-5",',
+              '  "model": "anthropic/claude-sonnet-4-6",',
+              '  "small_model": "anthropic/claude-sonnet-4-6",',
               '  "provider": {',
               '    "anthropic": {',
               '      "options": {',
@@ -720,6 +722,7 @@ const AGENTS: AgentEntry[] = [
         // a custom base URL is far more often OpenAI-compatible than
         // Anthropic-compatible, so this is the better default guess.
         customTemplateFor: ["openai", "raw"],
+        // The model can be retired: see the Anthropic setup above.
         setup: [
           {
             path: "~/.config/opencode/opencode.json",
@@ -727,8 +730,8 @@ const AGENTS: AgentEntry[] = [
             body: [
               "{",
               '  "$schema": "https://opencode.ai/config.json",',
-              '  "model": "openai/gpt-5.1",',
-              '  "small_model": "openai/gpt-5.1",',
+              '  "model": "openai/gpt-5.4",',
+              '  "small_model": "openai/gpt-5.4",',
               '  "provider": {',
               '    "openai": {',
               '      "options": {',
