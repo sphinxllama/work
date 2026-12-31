@@ -7,6 +7,7 @@ import {
   BookOpen,
   LayoutDashboard,
   GraduationCap,
+  MessageSquare,
   LineChart,
   Shield,
   Tag,
@@ -73,6 +74,12 @@ const navItems: NavItem[] = [
     icon: <LineChart className="size-4" />,
     // Not "all": that would also show it to signed-out visitors.
     roles: [UserRole.Student, UserRole.Instructor, UserRole.Admin],
+  },
+  {
+    label: "Questions",
+    to: "/instructor/questions",
+    icon: <MessageSquare className="size-4" />,
+    roles: [UserRole.Instructor, UserRole.Admin],
   },
   {
     label: "Manage Users",
